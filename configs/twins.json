@@ -1,0 +1,8 @@
+{
+  "name": "twins",
+  "orientation": "portrait",
+  "screens": [
+    { "id": "screen-1", "width": 1080, "height": 1920 },
+    { "id": "screen-2", "width": 1080, "height": 1920 }
+  ]
+}

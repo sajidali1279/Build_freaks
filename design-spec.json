@@ -1,0 +1,269 @@
+{
+  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "source": "llm",
+  "palette": {
+    "bg": "#1a1410",
+    "panel": "#241c16",
+    "text": "#f5ecdf",
+    "muted": "#b8a890",
+    "accentDefault": "#c0392b"
+  },
+  "categories": [
+    {
+      "id": "biryani-s",
+      "tier": "feature",
+      "priority": 2,
+      "accent": "#c0392b"
+    },
+    {
+      "id": "burgers",
+      "tier": "list",
+      "priority": 40,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "frankies",
+      "tier": "list",
+      "priority": 40.01,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "indo-chinese",
+      "tier": "feature",
+      "priority": 2,
+      "accent": "#d68910"
+    },
+    {
+      "id": "grand-platters",
+      "tier": "feature",
+      "priority": 2,
+      "accent": "#c0392b"
+    },
+    {
+      "id": "momos",
+      "tier": "feature",
+      "priority": 40.02,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "naans-breads",
+      "tier": "feature",
+      "priority": 2,
+      "accent": "#d68910"
+    },
+    {
+      "id": "non-veg-curries",
+      "tier": "feature",
+      "priority": 2,
+      "accent": "#d68910"
+    },
+    {
+      "id": "non-veg-appetizers",
+      "tier": "feature",
+      "priority": 3,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "pastas",
+      "tier": "list",
+      "priority": 40.03,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "puff",
+      "tier": "list",
+      "priority": 4,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "pulav-s",
+      "tier": "list",
+      "priority": 2,
+      "accent": "#c0392b"
+    },
+    {
+      "id": "sandwiches",
+      "tier": "list",
+      "priority": 4,
+      "accent": "#8e44ad"
+    },
+    {
+      "id": "special-rice",
+      "tier": "list",
+      "priority": 4,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "tandoori-kebabs",
+      "tier": "feature",
+      "priority": 2,
+      "accent": "#d68910"
+    },
+    {
+      "id": "veg-appetizers",
+      "tier": "list",
+      "priority": 3,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "veg-curries",
+      "tier": "list",
+      "priority": 2,
+      "accent": "#d68910"
+    },
+    {
+      "id": "quick-bites",
+      "tier": "feature",
+      "priority": 3,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "breakfast-combos",
+      "tier": "list",
+      "priority": 1,
+      "accent": "#8e44ad"
+    },
+    {
+      "id": "tiffins",
+      "tier": "feature",
+      "priority": 3,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "dosa",
+      "tier": "feature",
+      "priority": 3,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "snack-box",
+      "tier": "feature",
+      "priority": 3,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "street-mix",
+      "tier": "list",
+      "priority": 5,
+      "accent": "#1b6ca8"
+    },
+    {
+      "id": "thali-s",
+      "tier": "feature",
+      "priority": 4,
+      "accent": "#8e44ad"
+    },
+    {
+      "id": "lunch-box",
+      "tier": "list",
+      "priority": 50.04,
+      "accent": "#8e44ad"
+    },
+    {
+      "id": "waterbottle",
+      "tier": "list",
+      "priority": 5,
+      "accent": "#1b6ca8"
+    },
+    {
+      "id": "desserts",
+      "tier": "feature",
+      "priority": 5,
+      "accent": "#1b6ca8"
+    },
+    {
+      "id": "drinks-cold-beverages",
+      "tier": "list",
+      "priority": 5,
+      "accent": "#1b6ca8"
+    },
+    {
+      "id": "drinks-hot",
+      "tier": "feature",
+      "priority": 5,
+      "accent": "#1b6ca8"
+    },
+    {
+      "id": "falooda-s",
+      "tier": "feature",
+      "priority": 5,
+      "accent": "#1b6ca8"
+    },
+    {
+      "id": "chats",
+      "tier": "feature",
+      "priority": 3,
+      "accent": "#1e8449"
+    },
+    {
+      "id": "pastries",
+      "tier": "feature",
+      "priority": 5,
+      "accent": "#1b6ca8"
+    },
+    {
+      "id": "weekend-special-s",
+      "tier": "feature",
+      "priority": 5.05,
+      "accent": "#c0392b"
+    },
+    {
+      "id": "morning-chai-combo",
+      "tier": "list",
+      "priority": 1,
+      "accent": "#8e44ad"
+    },
+    {
+      "id": "dinner-feast-combo",
+      "tier": "list",
+      "priority": 1,
+      "accent": "#8e44ad"
+    },
+    {
+      "id": "tiffin-specials",
+      "tier": "list",
+      "priority": 1,
+      "accent": "#8e44ad"
+    },
+    {
+      "id": "veg-combo",
+      "tier": "list",
+      "priority": 1,
+      "accent": "#8e44ad"
+    },
+    {
+      "id": "non-veg-combo",
+      "tier": "list",
+      "priority": 1,
+      "accent": "#8e44ad"
+    },
+    {
+      "id": "festival-meals",
+      "tier": "list",
+      "priority": 5,
+      "accent": "#1b6ca8"
+    },
+    {
+      "id": "festival-family-packs-veg",
+      "tier": "list",
+      "priority": 5,
+      "accent": "#1b6ca8"
+    },
+    {
+      "id": "festival-family-packs-non-veg",
+      "tier": "list",
+      "priority": 5,
+      "accent": "#1b6ca8"
+    },
+    {
+      "id": "festival-sweets",
+      "tier": "list",
+      "priority": 5,
+      "accent": "#1b6ca8"
+    }
+  ],
+  "featuredRules": {
+    "maxItems": 6,
+    "requireImage": true
+  }
+}

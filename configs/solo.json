@@ -1,0 +1,7 @@
+{
+  "name": "solo",
+  "orientation": "landscape",
+  "screens": [
+    { "id": "screen-1", "width": 1920, "height": 1080 }
+  ]
+}

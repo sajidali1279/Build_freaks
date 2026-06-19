@@ -1,0 +1,6 @@
+{
+  "name": "weekday-morning",
+  "day": "tue",
+  "time": "08:30",
+  "outOfStock": ["sambar-idly", "filter-coffee"]
+}

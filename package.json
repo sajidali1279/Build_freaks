@@ -1,0 +1,20 @@
+{
+  "name": "menu-wall",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "design": "tsx src/build/designSpec.ts",
+    "render": "tsx src/runtime/render.ts",
+    "serve": "tsx src/runtime/serve.ts",
+    "admin": "tsx src/admin/server.ts"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

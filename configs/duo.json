@@ -1,0 +1,8 @@
+{
+  "name": "duo",
+  "orientation": "landscape",
+  "screens": [
+    { "id": "screen-1", "width": 1920, "height": 1080 },
+    { "id": "screen-2", "width": 1920, "height": 1080 }
+  ]
+}

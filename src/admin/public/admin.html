@@ -1,0 +1,198 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Menu Wall — Admin</title>
+<style>
+  :root { --bg:#15110d; --panel:#211a14; --border:#3a2e22; --text:#f1e7d8; --muted:#9c8a72; --accent:#c0392b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--text); display:flex; height:100vh; overflow:hidden; }
+  .sidebar { width:380px; flex-shrink:0; background:var(--panel); border-right:1px solid var(--border); display:flex; flex-direction:column; height:100%; }
+  .sidebar-header { padding:16px; border-bottom:1px solid var(--border); }
+  .sidebar-header h1 { font-size:18px; margin:0 0 12px; }
+  .field { margin-bottom:10px; }
+  .field label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.5px; }
+  select, input[type=time], input[type=text] { width:100%; background:#0f0c09; border:1px solid var(--border); color:var(--text); padding:6px 8px; border-radius:6px; font-size:14px; }
+  button { background:var(--accent); color:#fff; border:none; padding:8px 14px; border-radius:6px; font-size:14px; cursor:pointer; font-weight:600; }
+  button.secondary { background:#3a2e22; color:var(--text); }
+  button:disabled { opacity:0.5; cursor:default; }
+  .btn-row { display:flex; gap:8px; margin-top:10px; }
+  .items { flex:1; overflow-y:auto; padding:8px 16px; }
+  .category-block { margin-bottom:14px; }
+  .category-name { font-size:12px; font-weight:700; text-transform:uppercase; color:var(--accent); letter-spacing:0.5px; margin-bottom:4px; display:flex; justify-content:space-between; }
+  .availability-tag { color:var(--muted); font-weight:400; text-transform:none; font-size:11px; }
+  .item-row { display:flex; align-items:center; gap:8px; padding:3px 0; font-size:13px; }
+  .item-row.out { opacity:0.5; text-decoration:line-through; }
+  .item-row input { accent-color: var(--accent); }
+  .status { padding:12px 16px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); line-height:1.5; }
+  .status .ok { color:#5cb85c; font-weight:700; }
+  .status .fail { color:#d9534f; font-weight:700; }
+  .main { flex:1; display:flex; flex-direction:column; }
+  .toolbar { padding:12px 20px; border-bottom:1px solid var(--border); display:flex; gap:8px; align-items:center; }
+  .toolbar .spacer { flex:1; }
+  .preview { flex:1; overflow:auto; padding:24px; display:flex; flex-wrap:wrap; gap:20px; align-content:flex-start; }
+  .screen-box { background:#000; border:2px solid var(--border); border-radius:6px; overflow:hidden; position:relative; }
+  .screen-box .label { position:absolute; top:0; left:0; background:rgba(0,0,0,0.6); color:#fff; font-size:11px; padding:2px 6px; z-index:2; }
+  iframe { border:none; display:block; }
+  #verifyResult { font-size:13px; margin-left:8px; }
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h1>Menu Wall — Admin</h1>
+      <div class="field">
+        <label>Config</label>
+        <select id="config"></select>
+      </div>
+      <div class="field">
+        <label>Day</label>
+        <select id="day">
+          <option value="mon">Mon</option>
+          <option value="tue" selected>Tue</option>
+          <option value="wed">Wed</option>
+          <option value="thu">Thu</option>
+          <option value="fri">Fri</option>
+          <option value="sat">Sat</option>
+          <option value="sun">Sun</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Time</label>
+        <input type="time" id="time" value="12:30" />
+      </div>
+      <div class="field">
+        <label>Filter items</label>
+        <input type="text" id="filter" placeholder="search..." />
+      </div>
+      <div class="btn-row">
+        <button id="renderBtn">Render</button>
+        <button id="verifyBtn" class="secondary">Verify determinism</button>
+      </div>
+    </div>
+    <div class="items" id="items"></div>
+    <div class="status" id="status">Loading menu…</div>
+  </div>
+  <div class="main">
+    <div class="toolbar">
+      <strong>Live wall preview</strong>
+      <span class="spacer"></span>
+      <span id="verifyResult"></span>
+    </div>
+    <div class="preview" id="preview"></div>
+  </div>
+
+<script>
+let menu = null;
+let configs = [];
+const outOfStock = new Set();
+let renderTimer = null;
+
+async function loadInitial() {
+  menu = await fetch('/api/menu').then(r => r.json());
+  configs = await fetch('/api/configs').then(r => r.json());
+
+  const configSel = document.getElementById('config');
+  configSel.innerHTML = configs.map(c => `<option value="${c.name}">${c.name} (${c.screens.length} screen${c.screens.length>1?'s':''}, ${c.orientation})</option>`).join('');
+
+  const itemsEl = document.getElementById('items');
+  itemsEl.innerHTML = menu.categories.map(cat => {
+    const avail = cat.availability ? `<span class="availability-tag">${cat.availability.from ? cat.availability.from+'-'+cat.availability.to : ''}${cat.availability.days ? cat.availability.days.join('/') : ''}</span>` : '';
+    const rows = cat.items.map(it => `
+      <label class="item-row" data-name="${it.name.toLowerCase()}" data-id="${it.id}">
+        <input type="checkbox" data-id="${it.id}" />
+        <span>${it.name}</span>
+      </label>`).join('');
+    return `<div class="category-block" data-cat="${cat.id}">
+      <div class="category-name">${cat.name}${avail}</div>
+      ${rows}
+    </div>`;
+  }).join('');
+
+  itemsEl.addEventListener('change', (e) => {
+    if (e.target.matches('input[type=checkbox]')) {
+      const id = e.target.dataset.id;
+      const row = e.target.closest('.item-row');
+      if (e.target.checked) { outOfStock.add(id); row.classList.add('out'); }
+      else { outOfStock.delete(id); row.classList.remove('out'); }
+      scheduleRender();
+    }
+  });
+
+  document.getElementById('filter').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('.item-row').forEach(row => {
+      row.style.display = row.dataset.name.includes(q) ? '' : 'none';
+    });
+    document.querySelectorAll('.category-block').forEach(block => {
+      const anyVisible = Array.from(block.querySelectorAll('.item-row')).some(r => r.style.display !== 'none');
+      block.style.display = anyVisible ? '' : 'none';
+    });
+  });
+
+  document.getElementById('config').addEventListener('change', scheduleRender);
+  document.getElementById('day').addEventListener('change', scheduleRender);
+  document.getElementById('time').addEventListener('change', scheduleRender);
+  document.getElementById('renderBtn').addEventListener('click', render);
+  document.getElementById('verifyBtn').addEventListener('click', verify);
+
+  render();
+}
+
+function scheduleRender() {
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(render, 350);
+}
+
+function payload() {
+  return {
+    config: document.getElementById('config').value,
+    day: document.getElementById('day').value,
+    time: document.getElementById('time').value,
+    outOfStock: Array.from(outOfStock),
+  };
+}
+
+async function render() {
+  document.getElementById('verifyResult').textContent = '';
+  const statusEl = document.getElementById('status');
+  statusEl.textContent = 'Rendering…';
+  const body = payload();
+  const res = await fetch('/api/render', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (data.error) { statusEl.textContent = 'Error: ' + data.error; return; }
+
+  const THUMB_WIDTH = 360;
+  const previewEl = document.getElementById('preview');
+  previewEl.innerHTML = data.screens.map(s => {
+    const scale = THUMB_WIDTH / s.width;
+    const h = Math.round(s.height * scale);
+    return `<div class="screen-box" style="width:${THUMB_WIDTH}px;height:${h}px">
+      <span class="label">${s.id} — ${s.width}×${s.height}</span>
+      <iframe src="${s.url}" style="width:${s.width}px;height:${s.height}px;transform:scale(${scale});transform-origin:top left;"></iframe>
+    </div>`;
+  }).join('');
+
+  const m = data.manifest;
+  statusEl.innerHTML = `
+    <div><span class="${m.integrityOk ? 'ok' : 'fail'}">${m.integrityOk ? '✓ every item placed once' : '✗ integrity check failed'}</span></div>
+    <div>${m.placedItems}/${m.totalActiveItems} items · ${m.activeCategories} categories</div>
+    <div>scale ${m.scale} · up to ${m.maxPagesUsed} page(s)/column</div>
+    <div>featured: ${m.featuredItems.length} item(s)</div>
+  `;
+}
+
+async function verify() {
+  const resultEl = document.getElementById('verifyResult');
+  resultEl.textContent = 'Re-running twice…';
+  const res = await fetch('/api/verify', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload()) });
+  const data = await res.json();
+  resultEl.innerHTML = data.match
+    ? '<span style="color:#5cb85c">✓ deterministic — both runs identical</span>'
+    : `<span style="color:#d9534f">✗ mismatch on: ${data.mismatches.join(', ')}</span>`;
+}
+
+loadInitial();
+</script>
+</body>
+</html>
